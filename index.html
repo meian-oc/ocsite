@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>都立白暁高校 — Open Campus 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #fafaf8;
+    --yellow: #d4b84a;
+    --yellow-light: #f0e4a8;
+    --yellow-dim: #c9aa3a;
+    --gray-text: #3a3a3a;
+    --gray-mid: #888;
+    --gray-border: #d8d8d4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white); color: var(--gray-text);
+    font-family: 'Noto Sans JP', sans-serif; font-weight: 300;
+    line-height: 1.8; overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,248,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 0 60px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Shippori Mincho', serif; font-size: 15px;
+    letter-spacing: 0.15em; color: var(--gray-text); text-decoration: none;
+  }
+  .nav-logo span {
+    display: inline-block; width: 6px; height: 6px; background: var(--yellow);
+    border-radius: 50%; margin-right: 10px; vertical-align: middle; position: relative; top: -1px;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.12em; color: var(--gray-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gray-text); }
+
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 80px 40px 60px; position: relative; overflow: hidden;
+  }
+  .hero-bg-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--gray-border); opacity: 0.5; }
+  .hero-bg-line:nth-child(1) { left: 20%; }
+  .hero-bg-line:nth-child(2) { left: 40%; }
+  .hero-bg-line:nth-child(3) { left: 60%; }
+  .hero-bg-line:nth-child(4) { left: 80%; }
+  .hero-year { font-size: 11px; letter-spacing: 0.3em; color: var(--yellow-dim); margin-bottom: 40px; text-transform: uppercase; }
+  .hero-title {
+    font-family: 'Shippori Mincho', serif; font-size: clamp(32px, 5vw, 56px);
+    font-weight: 500; letter-spacing: 0.08em; text-align: center;
+    line-height: 1.4; color: var(--gray-text); margin-bottom: 28px;
+  }
+  .hero-title em { font-style: normal; color: var(--yellow-dim); border-bottom: 2px solid var(--yellow-light); }
+  .hero-sub { font-size: 13px; color: var(--gray-mid); letter-spacing: 0.2em; text-align: center; margin-bottom: 64px; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; letter-spacing: 0.2em; color: var(--gray-text);
+    text-decoration: none; border: 1px solid var(--gray-border);
+    padding: 14px 32px; transition: all 0.25s;
+  }
+  .hero-cta:hover { background: var(--gray-text); color: var(--white); border-color: var(--gray-text); }
+  .hero-cta::after { content: '→'; transition: transform 0.2s; }
+  .hero-cta:hover::after { transform: translateX(4px); }
+  .hero-badge { position: absolute; bottom: 48px; right: 60px; font-size: 10px; letter-spacing: 0.15em; color: var(--gray-mid); writing-mode: vertical-rl; }
+
+  .section-header { padding: 80px 80px 48px; border-bottom: 1px solid var(--gray-border); display: flex; align-items: baseline; gap: 24px; }
+  .section-en { font-size: 10px; letter-spacing: 0.35em; color: var(--yellow-dim); text-transform: uppercase; }
+  .section-ja { font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 500; letter-spacing: 0.1em; }
+
+  #about { padding: 80px 80px 100px; max-width: 900px; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 80px; margin-top: 48px; }
+  .about-item-label { font-size: 10px; letter-spacing: 0.3em; color: var(--yellow-dim); margin-bottom: 10px; text-transform: uppercase; }
+  .about-item-text { font-size: 14px; color: var(--gray-text); line-height: 2; }
+
+  #students { padding-bottom: 120px; }
+  .students-intro { padding: 48px 80px 60px; font-size: 13px; color: var(--gray-mid); letter-spacing: 0.05em; max-width: 600px; }
+  .students-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--gray-border); border-left: 1px solid var(--gray-border);
+  }
+
+  .card {
+    border-right: 1px solid var(--gray-border); border-bottom: 1px solid var(--gray-border);
+    cursor: pointer; position: relative; overflow: hidden;
+    min-height: 440px; display: flex; flex-direction: column; background: var(--white);
+  }
+  .card:hover { background: #f5f5f2; }
+  .card-standing {
+    position: absolute; bottom: 0; right: 0;
+    height: 82%; width: auto; object-fit: contain; object-position: bottom right;
+    opacity: 0.45; transition: opacity 0.4s ease, transform 0.4s ease; pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .card:hover .card-standing { opacity: 0.60; transform: translateY(-4px); }
+  .card.revealed .card-standing { opacity: 0.07; }
+
+  .card-inner {
+    padding: 36px 32px 32px; flex: 1; display: flex; flex-direction: column;
+    position: relative; z-index: 2;
+  }
+  .card-name { font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 500; letter-spacing: 0.12em; margin-bottom: 2px; }
+  .card-name-ruby { font-size: 10px; letter-spacing: 0.2em; color: var(--gray-mid); margin-bottom: 16px; }
+  .card-year {
+    display: inline-block; font-size: 10px; letter-spacing: 0.15em; color: var(--gray-mid);
+    border: 1px solid var(--gray-border); padding: 2px 10px; margin-bottom: 16px; align-self: flex-start;
+  }
+  .card-desc { font-size: 12.5px; color: var(--gray-mid); line-height: 2.1; flex: 1; }
+
+  .card-dark {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.45s ease; padding: 36px;
+  }
+  .card.revealed .card-dark { opacity: 1; }
+  .card-dark-text {
+    font-family: 'Shippori Mincho', serif; font-size: 17px; font-weight: 400;
+    letter-spacing: 0.18em; line-height: 2.1; text-align: center;
+  }
+
+  .card-close {
+    position: absolute; top: 14px; right: 16px; z-index: 4;
+    font-size: 17px; cursor: pointer; opacity: 0; transition: opacity 0.3s;
+    line-height: 1; padding: 4px; pointer-events: none;
+  }
+  .card.revealed .card-close { opacity: 1; pointer-events: all; }
+
+  footer {
+    border-top: 1px solid var(--gray-border); padding: 48px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-family: 'Shippori Mincho', serif; font-size: 14px; letter-spacing: 0.15em; color: var(--gray-mid); }
+  .footer-note { font-size: 11px; color: #aaa; letter-spacing: 0.1em; }
+
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes curlOnce {
+    0%        { width: 0; height: 0; }
+    20%       { width: 60px; height: 60px; }
+    50%, 100% { width: 0; height: 0; }
+  }
+  .card:not(.revealed)::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 0; height: 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    box-shadow: -3px -3px 6px rgba(0,0,0,0.15);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .card[data-char="hiiragi"]:not(.revealed)::after  { background: linear-gradient(225deg, rgba(38,35,35,0.85) 40%, transparent 100%); }
+  .card[data-char="sumima"]:not(.revealed)::after   { background: linear-gradient(225deg, rgba(32,38,50,0.80) 40%, transparent 100%); }
+  .card[data-char="sara"]:not(.revealed)::after     { background: linear-gradient(225deg, rgba(240,236,210,0.90) 40%, transparent 100%); }
+  .card[data-char="anri"]:not(.revealed)::after     { background: linear-gradient(225deg, rgba(240,238,220,0.90) 40%, transparent 100%); }
+  .card[data-char="ramu"]:not(.revealed)::after     { background: linear-gradient(225deg, rgba(200,200,198,0.90) 40%, transparent 100%); }
+  .card[data-char="sakuto"]:not(.revealed)::after   { background: linear-gradient(225deg, rgba(46,42,50,0.80) 40%, transparent 100%); }
+  .card.curl-once:not(.revealed)::after { animation: curlOnce 1.0s ease-in-out both; }
+  .card.curl-loop:not(.revealed)::after { animation: curlOnce 4s ease-in-out infinite; animation-delay: var(--curl-delay, 0s); }
+  .hero-year  { animation: fadeInUp 0.8s ease both 0.1s; }
+  .hero-title { animation: fadeInUp 0.8s ease both 0.3s; }
+  .hero-sub   { animation: fadeInUp 0.8s ease both 0.5s; }
+  .hero-cta   { animation: fadeInUp 0.8s ease both 0.7s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .section-header { padding: 60px 24px 36px; }
+    #about { padding: 60px 24px 80px; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .students-intro { padding: 36px 24px 48px; }
+    .students-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { padding: 36px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .students-grid { grid-template-columns: 1fr; }
+    .hero-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo"><span></span>都立白暁高校</a>
+  <ul class="nav-links">
+    <li><a href="#about">学校案内</a></li>
+    <li><a href="#students">在校生</a></li>
+    <li><a href="#access">アクセス</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-line"></div><div class="hero-bg-line"></div>
+  <div class="hero-bg-line"></div><div class="hero-bg-line"></div>
+  <div class="hero-year">Open Campus 2024</div>
+  <h1 class="hero-title">ここから始まる、<br><em>あなたの白暁</em></h1>
+  <p class="hero-sub">都立白暁高校 — 通信制・単位制</p>
+  <a href="#students" class="hero-cta">在校生を見る</a>
+  <div class="hero-badge">Hakugyo High School Tokyo</div>
+</section>
+
+<section id="about">
+  <div class="section-header"><span class="section-en">About</span><span class="section-ja">学校案内</span></div>
+  <div style="padding: 0 80px;">
+    <div class="about-grid">
+      <div><div class="about-item-label">School Type</div><div class="about-item-text">全日制・通信制（単位制）<br>それぞれの事情やペースに合わせたコース選択ができます。</div></div>
+      <div><div class="about-item-label">Course</div><div class="about-item-text">全日制コース／週3日コース／通信コース<br>登校頻度は自分のペースに合わせて選べます。</div></div>
+      <div><div class="about-item-label">Schooling</div><div class="about-item-text">通信コースは月4〜8回のスクーリング<br>週3日コースは月〜金から3日を選択して通学。</div></div>
+      <div><div class="about-item-label">Features</div><div class="about-item-text">少人数制クラス<br>一人ひとりに寄り添ったサポート体制を整えています。</div></div>
+      <div><div class="about-item-label">Location</div><div class="about-item-text">東京都内<br>アクセスしやすい立地で、通学の負担を軽減。</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="students">
+  <div class="section-header"><span class="section-en">Students</span><span class="section-ja">在校生紹介</span></div>
+  <p class="students-intro">白暁高校に通う生徒たちを紹介します。</p>
+  <div class="students-grid">
+
+    <div class="card" data-char="hiiragi">
+      <img class="card-standing" src="https://meian-oc.github.io/illust/IMG_5746.PNG" alt="">
+      <div class="card-inner">
+        <div class="card-name">文月 柊</div>
+        <div class="card-name-ruby">ふづき しゅう</div>
+        <div class="card-year">2年生</div>
+        <div class="card-desc">明るく話しかけやすい雰囲気で、スクーリング日も積極的に参加しています。趣味は音楽を聴くこと。</div>
+      </div>
+      <div class="card-dark" style="background:rgba(38,35,35,0.93)">
+        <div class="card-dark-text" style="color:#c0b8b8">ちゃんとしてないと、<br>消えそうになる。</div>
+      </div>
+      <div class="card-close" style="color:rgba(255,255,255,0.35)">×</div>
+    </div>
+
+    <div class="card" data-char="sumima">
+      <img class="card-standing" src="https://meian-oc.github.io/illust/IMG_5747.PNG" alt="">
+      <div class="card-inner">
+        <div class="card-name">時雨 澄真</div>
+        <div class="card-name-ruby">しぐれ とうま</div>
+        <div class="card-year">3年生</div>
+        <div class="card-desc">落ち着いた言動で周囲に安心感を与えます。言葉数は少ないですが、的確な判断力を持っています。</div>
+      </div>
+      <div class="card-dark" style="background:rgba(32,38,50,0.90)">
+        <div class="card-dark-text" style="color:#9aaabb">乱れるなら、<br>壊せばいい。</div>
+      </div>
+      <div class="card-close" style="color:rgba(255,255,255,0.35)">×</div>
+    </div>
+
+    <div class="card" data-char="sara">
+      <img class="card-standing" src="https://meian-oc.github.io/illust/IMG_5748.PNG" alt="">
+      <div class="card-inner">
+        <div class="card-name">白鷺 紗良</div>
+        <div class="card-name-ruby">しらさぎ さら</div>
+        <div class="card-year">1年生</div>
+        <div class="card-desc">穏やかで気配りのできる1年生。ピアノを習っており、将来は保育士を目指して勉強中です。</div>
+      </div>
+      <div class="card-dark" style="background:rgba(240,236,210,0.75)">
+        <div class="card-dark-text" style="color:#8a7a3a">ここにいると、<br>ほっとする。</div>
+      </div>
+      <div class="card-close" style="color:rgba(100,90,50,0.5)">×</div>
+    </div>
+
+    <div class="card" data-char="anri">
+      <img class="card-standing" src="https://meian-oc.github.io/illust/IMG_5749.PNG" alt="">
+      <div class="card-inner">
+        <div class="card-name">朝比奈 杏莉</div>
+        <div class="card-name-ruby">あさひな あんり</div>
+        <div class="card-year">2年生</div>
+        <div class="card-desc">バスケットボールが得意で、体育のスクーリングでは頼りになる存在。はっきりとした性格です。</div>
+      </div>
+      <div class="card-dark" style="background:rgba(240,238,220,0.72)">
+        <div class="card-dark-text" style="color:#8a7a3a">笑ってると、<br>楽しくなってくるから。</div>
+      </div>
+      <div class="card-close" style="color:rgba(100,90,50,0.5)">×</div>
+    </div>
+
+    <div class="card" data-char="ramu">
+      <img class="card-standing" src="https://meian-oc.github.io/illust/IMG_5750.PNG" alt="">
+      <div class="card-inner">
+        <div class="card-name">橘 羅夢</div>
+        <div class="card-name-ruby">たちばな らむ</div>
+        <div class="card-year">1年生</div>
+        <div class="card-desc">読書が好きで、マイペースに学校生活を送っています。演劇の経験があり、表現力が豊かです。</div>
+      </div>
+      <div class="card-dark" style="background:rgba(230,230,228,0.93)">
+        <div class="card-dark-text" style="color:#666">別に、<br>どちらでもいい。</div>
+      </div>
+      <div class="card-close" style="color:rgba(70,70,70,0.4)">×</div>
+    </div>
+
+    <div class="card" data-char="sakuto">
+      <img class="card-standing" src="https://meian-oc.github.io/illust/IMG_5751.PNG" alt="">
+      <div class="card-inner">
+        <div class="card-name">漆原 朔兎</div>
+        <div class="card-name-ruby">しつばら さくと</div>
+        <div class="card-year">2年生</div>
+        <div class="card-desc">エネルギッシュでよく笑う2年生。スクーリングの場を明るくしてくれます。最近ようやく通学が楽しくなってきたと話してくれました。</div>
+      </div>
+      <div class="card-dark" style="background:rgba(46,42,50,0.82)">
+        <div class="card-dark-text" style="color:#c0b8c8">少しずつ、戻っている。<br>たぶん。</div>
+      </div>
+      <div class="card-close" style="color:rgba(255,255,255,0.35)">×</div>
+    </div>
+
+<section id="access" style="padding: 80px 80px 100px; border-top: 1px solid var(--gray-border);">
+  <div class="section-header" style="padding: 0 0 40px; border-bottom: none;">
+    <span class="section-en">Access</span><span class="section-ja">アクセス・お問い合わせ</span>
+  </div>
+  <div style="max-width:560px;">
+    <div class="about-item-label" style="margin-bottom:10px">LOCATION</div>
+    <div class="about-item-text" style="margin-bottom:40px">東京都内 / 最寄り駅より徒歩10分<br>詳細はお問い合わせください。</div>
+    <div class="about-item-label" style="margin-bottom:10px">OC DATE</div>
+    <div class="about-item-text">2024年8月・9月・10月 各土曜日<br>事前申込制。定員になり次第締め切り。</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">都立白暁高校</div>
+  <div class="footer-note">© 2024 Hakugyo High School. All rights reserved.</div>
+</footer>
+
+<script>
+  // カードが画面に入ったら定期的にめくれ演出
+  const curlObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const card = entry.target;
+        const idx = Array.from(document.querySelectorAll('.card')).indexOf(card);
+        card.style.setProperty('--curl-delay', (idx * 0.4) + 's');
+        card.classList.add('curl-loop');
+        curlObserver.unobserve(card);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.card').forEach(card => curlObserver.observe(card));
+
+  // カードのクリック処理
+  document.querySelectorAll('.card').forEach(card => {
+    const closeBtn = card.querySelector('.card-close');
+    let timer = null;
+    card.addEventListener('click', e => {
+      if (e.target === closeBtn) return;
+      if (card.classList.contains('revealed')) return;
+      timer = setTimeout(() => card.classList.add('revealed'), 240);
+    });
+    closeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(timer);
+      card.classList.remove('revealed');
+    });
+  });
+
+  // 画像の遅延読み込み（Intersection Observer）
+  const lazyImages = document.querySelectorAll('img.card-standing[data-src]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.src = e.target.dataset.src;
+        observer.unobserve(e.target);
+      }
+    });
+  });
+  lazyImages.forEach(img => observer.observe(img));
+</script>
+</body>
+</html>
